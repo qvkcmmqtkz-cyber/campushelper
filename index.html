@@ -1,0 +1,528 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Campus Helper China</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            background: #f0f2f5;
+        }
+        /* Header */
+        .header {
+            background: linear-gradient(90deg, #1a5fb4, #e30a17);
+            color: white;
+            padding: 20px;
+            text-align: center;
+        }
+        .header h1 {
+            margin: 0;
+            font-size: 28px;
+        }
+        
+        /* Navigation */
+        .nav {
+            background: white;
+            padding: 15px;
+            text-align: center;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+        .nav a {
+            margin: 0 15px;
+            text-decoration: none;
+            color: #1a5fb4;
+            font-weight: bold;
+        }
+        
+        /* Content */
+        .container {
+            max-width: 1200px;
+            margin: 20px auto;
+            padding: 20px;
+        }
+        
+        /* Apps Section */
+        .section-title {
+            color: #1a5fb4;
+            border-left: 5px solid #e30a17;
+            padding-left: 15px;
+            margin: 30px 0 20px 0;
+        }
+        
+        .apps-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+            gap: 20px;
+            margin-top: 20px;
+        }
+        
+        .app-card {
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            text-align: center;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.1);
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        .app-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+        }
+        
+        .app-icon {
+            width: 60px;
+            height: 60px;
+            background: #1a5fb4;
+            border-radius: 15px;
+            margin: 0 auto 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 28px;
+        }
+        
+        /* University Cards */
+        .uni-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 20px;
+            margin-top: 20px;
+        }
+        
+        .uni-card {
+            background: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.1);
+        }
+        
+        .uni-header {
+            background: #1a5fb4;
+            color: white;
+            padding: 15px;
+        }
+        
+        .uni-body {
+            padding: 20px;
+        }
+        
+        .btn {
+            display: inline-block;
+            padding: 10px 20px;
+            background: #e30a17;
+            color: white;
+            text-decoration: none;
+            border-radius: 5px;
+            margin: 5px;
+            font-size: 14px;
+            border: none;
+            cursor: pointer;
+        }
+        
+        /* Search */
+        .search-box {
+            max-width: 600px;
+            margin: 30px auto;
+            display: flex;
+        }
+        
+        .search-box input {
+            flex: 1;
+            padding: 12px 20px;
+            border: 2px solid #1a5fb4;
+            border-radius: 5px 0 0 5px;
+            font-size: 16px;
+        }
+        
+        .search-box button {
+            background: #1a5fb4;
+            color: white;
+            border: none;
+            padding: 0 25px;
+            border-radius: 0 5px 5px 0;
+            cursor: pointer;
+            font-size: 16px;
+        }
+        
+        /* Guide Cards */
+        .guide-cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 20px;
+            margin: 30px 0;
+        }
+        
+        .guide-card {
+            background: white;
+            padding: 25px;
+            border-radius: 10px;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.1);
+            text-align: center;
+        }
+        
+        .guide-icon {
+            width: 70px;
+            height: 70px;
+            border-radius: 50%;
+            margin: 0 auto 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 30px;
+        }
+        
+        .halal { background: #27ae60; }
+        .transport { background: #3498db; }
+        .money { background: #9b59b6; }
+        .health { background: #e74c3c; }
+        
+        /* Footer */
+        footer {
+            background: #2c3e50;
+            color: white;
+            text-align: center;
+            padding: 30px 20px;
+            margin-top: 50px;
+        }
+        
+        /* Mobile */
+        @media (max-width: 768px) {
+            .apps-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            .uni-grid {
+                grid-template-columns: 1fr;
+            }
+            .guide-cards {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <!-- Header -->
+    <div class="header">
+        <h1><i class="fas fa-graduation-cap"></i> Campus Helper China 🇨🇳</h1>
+        <p>Guide des étudiants marocains en Chine</p>
+    </div>
+    
+    <!-- Navigation -->
+    <div class="nav">
+        <a href="#apps"><i class="fas fa-mobile-alt"></i> Apps</a>
+        <a href="#universities"><i class="fas fa-university"></i> Universités</a>
+        <a href="#guide"><i class="fas fa-book"></i> Guide</a>
+        <a href="#about"><i class="fas fa-info-circle"></i> À propos</a>
+    </div>
+    
+    <!-- Search -->
+    <div class="container">
+        <div class="search-box">
+            <input type="text" id="searchInput" placeholder="Chercher une université ou une ville...">
+            <button onclick="searchNow()"><i class="fas fa-search"></i> Chercher</button>
+        </div>
+    </div>
+    
+    <!-- Apps Section -->
+    <div class="container">
+        <h2 class="section-title" id="apps">
+            <i class="fas fa-mobile-alt"></i> Applications Essentielles
+        </h2>
+        <p style="text-align: center; color: #666;">Clique sur une app pour la télécharger directement</p>
+        
+        <div class="apps-grid" id="appsContainer">
+            <!-- Apps will be loaded here -->
+        </div>
+        
+        <!-- VPN Warning -->
+        <div style="background: #fff3cd; border-left: 4px solid #ffc107; padding: 15px; margin-top: 30px; border-radius: 5px;">
+            <i class="fas fa-exclamation-triangle"></i>
+            <strong> IMPORTANT :</strong> Installe un VPN (ExpressVPN ou NordVPN) AVANT d'arriver en Chine pour accéder à WhatsApp, Instagram, Google, etc.
+        </div>
+    </div>
+    
+    <!-- Universities Section -->
+    <div class="container">
+        <h2 class="section-title" id="universities">
+            <i class="fas fa-university"></i> Universités Chinoises
+        </h2>
+        
+        <!-- Filters -->
+        <div style="text-align: center; margin: 20px 0;">
+            <select id="cityFilter" onchange="filterUnis()" style="padding: 10px; margin: 5px; border: 2px solid #1a5fb4; border-radius: 5px;">
+                <option value="">Toutes les villes</option>
+                <option value="Beijing">Beijing 北京</option>
+                <option value="Shanghai">Shanghai 上海</option>
+                <option value="Nanjing">Nanjing 南京</option>
+                <option value="Wuhan">Wuhan 武汉</option>
+                <option value="Hangzhou">Hangzhou 杭州</option>
+            </select>
+            
+            <select id="typeFilter" onchange="filterUnis()" style="padding: 10px; margin: 5px; border: 2px solid #1a5fb4; border-radius: 5px;">
+                <option value="">Tous les types</option>
+                <option value="medecine">Médecine</option>
+                <option value="ingenierie">Ingénierie</option>
+                <option value="business">Business</option>
+            </select>
+        </div>
+        
+        <div class="uni-grid" id="uniContainer">
+            <!-- Universities will be loaded here -->
+        </div>
+    </div>
+    
+    <!-- Guide Section -->
+    <div class="container">
+        <h2 class="section-title" id="guide">
+            <i class="fas fa-lightbulb"></i> Guide de Survie en Chine
+        </h2>
+        
+        <div class="guide-cards">
+            <div class="guide-card">
+                <div class="guide-icon halal">
+                    <i class="fas fa-utensils"></i>
+                </div>
+                <h3>Manger Halal</h3>
+                <p>Cherche <strong>"清真" (qīngzhēn)</strong> sur Meituan ou Eleme</p>
+                <p>Liste des restaurants halal vérifiés disponible</p>
+            </div>
+            
+            <div class="guide-card">
+                <div class="guide-icon transport">
+                    <i class="fas fa-subway"></i>
+                </div>
+                <h3>Transport</h3>
+                <p><strong>Baidu Maps</strong> pour métro/bus</p>
+                <p><strong>Didi</strong> pour taxi (comme Uber)</p>
+                <p>Carte de transport étudiante</p>
+            </div>
+            
+            <div class="guide-card">
+                <div class="guide-icon money">
+                    <i class="fas fa-wallet"></i>
+                </div>
+                <h3>Argent & Paiement</h3>
+                <p><strong>Alipay</strong> + <strong>WeChat Pay</strong> obligatoires</p>
+                <p>Lier avec ta carte Visa/Mastercard</p>
+                <p>Évite l'argent liquide</p>
+            </div>
+            
+            <div class="guide-card">
+                <div class="guide-icon health">
+                    <i class="fas fa-heartbeat"></i>
+                </div>
+                <h3>Santé</h3>
+                <p>Assurance étudiante obligatoire</p>
+                <p>Mini-program WeChat pour RDV hôpital</p>
+                <p>Pharmacies : chercher "药店"</p>
+            </div>
+        </div>
+    </div>
+    
+    <!-- About Section -->
+    <div class="container" id="about">
+        <h2 class="section-title">
+            <i class="fas fa-info-circle"></i> À Propos
+        </h2>
+        <div style="background: white; padding: 30px; border-radius: 10px; text-align: center;">
+            <h3>Pourquoi Campus Helper China ?</h3>
+            <p>Ce site aide les étudiants marocains à s'adapter à la vie en Chine. Nous fournissons des informations pratiques sur :</p>
+            
+            <div style="display: inline-block; text-align: left; margin: 20px 0;">
+                <p><i class="fas fa-check" style="color: #27ae60;"></i> Universités et inscriptions</p>
+                <p><i class="fas fa-check" style="color: #27ae60;"></i> Restaurants et nourriture halal</p>
+                <p><i class="fas fa-check" style="color: #27ae60;"></i> Logement étudiant</p>
+                <p><i class="fas fa-check" style="color: #27ae60;"></i> Transport et déplacements</p>
+                <p><i class="fas fa-check" style="color: #27ae60;"></i> Santé et bien-être</p>
+            </div>
+            
+            <p><strong>⚠️ Note :</strong> Ce site est un guide indépendant. Nous ne sommes pas affiliés au gouvernement chinois ou marocain.</p>
+        </div>
+    </div>
+    
+    <!-- Footer -->
+    <footer>
+        <h3>Campus Helper China</h3>
+        <p>Votre guide pour étudier en Chine 🇲🇦 ❤️ 🇨🇳</p>
+        
+        <div style="margin: 20px 0;">
+            <a href="#" style="color: white; margin: 0 10px; font-size: 24px;"><i class="fab fa-instagram"></i></a>
+            <a href="#" style="color: white; margin: 0 10px; font-size: 24px;"><i class="fab fa-tiktok"></i></a>
+            <a href="#" style="color: white; margin: 0 10px; font-size: 24px;"><i class="fab fa-weixin"></i></a>
+            <a href="#" style="color: white; margin: 0 10px; font-size: 24px;"><i class="fab fa-youtube"></i></a>
+        </div>
+        
+        <p style="color: #ccc; font-size: 14px; margin-top: 20px;">
+            <i class="fas fa-language"></i> Disponible en : Français • العربية • English • 中文
+        </p>
+        
+        <p style="color: #95a5a6; font-size: 12px; margin-top: 20px;">
+            &copy; 2024 Campus Helper China. Tous droits réservés.
+        </p>
+    </footer>
+
+    <!-- JavaScript -->
+    <script>
+        // Données des applications
+        const appsData = [
+            { name: "WeChat", ios: "id414478124", android: "com.tencent.mm", icon: "comment", category: "Communication" },
+            { name: "Alipay", ios: "id333206289", android: "com.eg.android.AlipayGphone", icon: "credit-card", category: "Paiement" },
+            { name: "Baidu Maps", ios: "id452186370", android: "com.baidu.BaiduMap", icon: "map", category: "Navigation" },
+            { name: "Didi", ios: "id554499054", android: "com.xiaojukeji.didi", icon: "taxi", category: "Transport" },
+            { name: "Meituan", ios: "id423084029", android: "com.sankuai.meituan", icon: "utensils", category: "Nourriture" },
+            { name: "Eleme", ios: "id507161324", android: "me.ele", icon: "shopping-basket", category: "Nourriture" },
+            { name: "Taobao", ios: "id387682726", android: "com.taobao.taobao", icon: "shopping-cart", category: "Shopping" },
+            { name: "JD.com", ios: "id414245413", android: "com.jingdong.app.mall", icon: "box", category: "Shopping" },
+            { name: "58.com", ios: "id406257888", android: "com.wuba", icon: "home", category: "Logement" },
+            { name: "Pleco", ios: "id341922306", android: "com.pleco.chinesesystem", icon: "book", category: "Éducation" }
+        ];
+
+        // Données des universités
+        const universitiesData = [
+            { id: 1, name: "Peking University", chinese: "北京大学", city: "Beijing", type: "medecine", map: "https://map.baidu.com/search/北京大学", website: "https://www.pku.edu.cn", desc: "Top université en Chine" },
+            { id: 2, name: "Tsinghua University", chinese: "清华大学", city: "Beijing", type: "ingenierie", map: "https://map.baidu.com/search/清华大学", website: "https://www.tsinghua.edu.cn", desc: "Meilleure en ingénierie" },
+            { id: 3, name: "Fudan University", chinese: "复旦大学", city: "Shanghai", type: "medecine", map: "https://map.baidu.com/search/复旦大学", website: "https://www.fudan.edu.cn", desc: "Excellente à Shanghai" },
+            { id: 4, name: "Shanghai Jiao Tong", chinese: "上海交通大学", city: "Shanghai", type: "ingenierie", map: "https://map.baidu.com/search/上海交通大学", website: "https://www.sjtu.edu.cn", desc: "Ingénierie renommée" },
+            { id: 5, name: "Nanjing University", chinese: "南京大学", city: "Nanjing", type: "business", map: "https://map.baidu.com/search/南京大学", website: "https://www.nju.edu.cn", desc: "Université historique" },
+            { id: 6, name: "Wuhan University", chinese: "武汉大学", city: "Wuhan", type: "medecine", map: "https://map.baidu.com/search/武汉大学", website: "https://www.whu.edu.cn", desc: "Beau campus" },
+            { id: 7, name: "Zhejiang University", chinese: "浙江大学", city: "Hangzhou", type: "ingenierie", map: "https://map.baidu.com/search/浙江大学", website: "https://www.zju.edu.cn", desc: "Grande polyvalente" },
+            { id: 8, name: "Sun Yat-sen University", chinese: "中山大学", city: "Guangzhou", type: "business", map: "https://map.baidu.com/search/中山大学", website: "https://www.sysu.edu.cn", desc: "Top sud Chine" }
+        ];
+
+        // Charger les applications
+        function loadApps() {
+            const container = document.getElementById('appsContainer');
+            container.innerHTML = '';
+            
+            appsData.forEach(app => {
+                const appCard = document.createElement('div');
+                appCard.className = 'app-card';
+                appCard.onclick = () => downloadApp(app.ios, app.android);
+                
+                appCard.innerHTML = `
+                    <div class="app-icon">
+                        <i class="fas fa-${app.icon}"></i>
+                    </div>
+                    <h3>${app.name}</h3>
+                    <p style="color: #666; font-size: 14px;">${app.category}</p>
+                `;
+                
+                container.appendChild(appCard);
+            });
+        }
+
+        // Télécharger une app
+        function downloadApp(iosId, androidId) {
+            const userAgent = navigator.userAgent;
+            let url = '';
+            
+            if (/iPhone|iPad|iPod/.test(userAgent)) {
+                url = `https://apps.apple.com/app/${iosId}`;
+            } else if (/Android/.test(userAgent)) {
+                url = `https://play.google.com/store/apps/details?id=${androidId}`;
+            } else {
+                alert('Ouvre cette page sur ton téléphone pour télécharger.');
+                return;
+            }
+            
+            window.open(url, '_blank');
+        }
+
+        // Charger les universités
+        function loadUniversities(list = universitiesData) {
+            const container = document.getElementById('uniContainer');
+            container.innerHTML = '';
+            
+            list.forEach(uni => {
+                const uniCard = document.createElement('div');
+                uniCard.className = 'uni-card';
+                
+                uniCard.innerHTML = `
+                    <div class="uni-header">
+                        <h3>${uni.name}</h3>
+                        <p>${uni.chinese}</p>
+                    </div>
+                    <div class="uni-body">
+                        <p><i class="fas fa-map-marker-alt"></i> ${uni.city}</p>
+                        <p>${uni.desc}</p>
+                        <div style="margin-top: 20px;">
+                            <button class="btn" onclick="window.open('${uni.map}', '_blank')">
+                                <i class="fas fa-map"></i> Voir sur carte
+                            </button>
+                            <button class="btn" onclick="window.open('${uni.website}', '_blank')" style="background: #1a5fb4;">
+                                <i class="fas fa-external-link-alt"></i> Site web
+                            </button>
+                        </div>
+                    </div>
+                `;
+                
+                container.appendChild(uniCard);
+            });
+        }
+
+        // Filtrer les universités
+        function filterUnis() {
+            const city = document.getElementById('cityFilter').value;
+            const type = document.getElementById('typeFilter').value;
+            
+            let filtered = universitiesData;
+            
+            if (city) {
+                filtered = filtered.filter(uni => uni.city === city);
+            }
+            
+            if (type) {
+                filtered = filtered.filter(uni => uni.type === type);
+            }
+            
+            loadUniversities(filtered);
+        }
+
+        // Recherche
+        function searchNow() {
+            const query = document.getElementById('searchInput').value.toLowerCase();
+            
+            if (!query) {
+                loadUniversities(universitiesData);
+                return;
+            }
+            
+            const results = universitiesData.filter(uni => 
+                uni.name.toLowerCase().includes(query) ||
+                uni.chinese.toLowerCase().includes(query) ||
+                uni.city.toLowerCase().includes(query) ||
+                uni.desc.toLowerCase().includes(query)
+            );
+            
+            loadUniversities(results);
+        }
+
+        // Initialisation
+        document.addEventListener('DOMContentLoaded', function() {
+            loadApps();
+            loadUniversities();
+            
+            // Smooth scroll pour navigation
+            document.querySelectorAll('.nav a').forEach(link => {
+                link.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    const targetId = this.getAttribute('href');
+                    const target = document.querySelector(targetId);
+                    
+                    if (target) {
+                        window.scrollTo({
+                            top: target.offsetTop - 20,
+                            behavior: 'smooth'
+                        });
+                    }
+                });
+            });
+            
+            console.log('✅ Site Campus Helper China chargé avec succès !');
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,22 @@
+[
+  {
+    "id": 1,
+    "name": "Peking University",
+    "chineseName": "北京大学",
+    "city": "Beijing",
+    "programs": ["medecine", "ingenierie", "business", "arts"],
+    "baiduMap": "https://map.baidu.com/search/北京大学",
+    "website": "https://www.pku.edu.cn",
+    "description": "Top université en Chine"
+  },
+  {
+    "id": 2,
+    "name": "Tsinghua University",
+    "chineseName": "清华大学",
+    "city": "Beijing",
+    "programs": ["ingenierie", "business"],
+    "baiduMap": "https://map.baidu.com/search/清华大学",
+    "website": "https://www.tsinghua.edu.cn",
+    "description": "Excellence en ingénierie"
+  }
+]
